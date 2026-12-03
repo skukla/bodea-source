@@ -19,6 +19,9 @@
   align-items: flex-end;
   display: flex;
   gap: var(--spacing-big);
+
+  /* A <header>: the site header's fixed height would let the photo cover the title. */
+  height: auto;
   justify-content: space-between;
   margin: 0;
   min-width: 0;
@@ -130,11 +133,15 @@
 .blog-post-body {
   margin: 0;
   max-width: 78ch;
+  overflow-wrap: anywhere;
 }
 
 .blog-post-content {
   display: grid;
   gap: var(--spacing-big);
+
+  /* Without the 0, a long word makes the column wider than a phone. */
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .blog-post-body-section + .blog-post-body-section {

@@ -375,3 +375,57 @@ body::after {
     animation: none;
   }
 }
+
+/*
+ * The storefront's header, which is Adobe's. Bodea's menu has seven entries, and with Adobe's spacing
+ * the icons after it run off the screen on a laptop; on a phone the last icon does. The selectors
+ * start at body to win over the header's own stylesheet, which loads after this one.
+ */
+body header nav .nav-brand {
+  flex-shrink: 0;
+  min-width: max-content;
+  white-space: nowrap;
+}
+
+@media (max-width: 899px) {
+  body header nav {
+    gap: 0 8px;
+  }
+
+  body header nav .nav-tools {
+    gap: 4px;
+  }
+}
+
+@media (max-width: 359px) {
+  body header nav {
+    padding-inline: 12px;
+  }
+
+  body header nav .nav-tools {
+    gap: 0;
+  }
+}
+
+@media (min-width: 900px) {
+  body header nav {
+    gap: 0 16px;
+  }
+
+  body header nav .nav-sections {
+    min-width: 0;
+  }
+
+  body header nav .nav-sections .default-content-wrapper > ul {
+    flex-wrap: wrap;
+    gap: 4px 0;
+  }
+
+  body header nav .nav-sections .default-content-wrapper > ul > li {
+    padding-inline: clamp(6px, 0.7vw, 12px);
+  }
+
+  body header nav .nav-tools {
+    gap: 8px;
+  }
+}

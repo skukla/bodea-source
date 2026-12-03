@@ -34,7 +34,7 @@ Add a "Circle Carousel" block with up to 8 items:
 ### Structure
 
 Each row has 2 columns:
-- **Column 1**: Circle Image (square images work best, will be cropped to circle)
+- **Column 1**: Circle Image (square images work best, will be cropped to circle). For a row of labels only, leave every image empty.
 - **Column 2**: Linked Text (title with hyperlink, e.g., `Fresh Produce → /produce`)
 
 **Image Recommendations:**
@@ -219,7 +219,7 @@ The block uses design tokens for consistent styling:
 - `--circle-carousel-circle-size-mobile` - 100px on mobile
 
 **Colors:**
-- `--color-neutral-50` - Circle background
+- `--color-neutral-100` - Circle background
 - `--color-neutral-300` - Circle border
 - `--color-neutral-900` - Text color
 - `--color-brand-500` - Hover/active states

@@ -36,7 +36,7 @@ function updateCarousel(block, slideIndex) {
   if (!track || items.length === 0) return;
 
   const itemWidth = items[0].offsetWidth;
-  const gap = 24; // From CSS var(--spacing-medium)
+  const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
   const offset = slideIndex * (itemWidth + gap);
 
   track.style.transform = `translateX(-${offset}px)`;

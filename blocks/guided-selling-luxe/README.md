@@ -26,7 +26,22 @@ The block uses a DA key-value model.
 | `primary-cta-label` | No | `Start the rack finder` | Loading/fallback primary CTA label |
 | `secondary-cta-label` | No | `Talk to a Bodea specialist` | Loading/fallback secondary CTA label |
 | `secondary-cta-href` | No | `/contact` | Loading/fallback consult destination |
+| `stage-eyebrow` | No | `Rack theatre` | Small label on the panel with the cabinet drawing, beside the intro |
+| `stage-title` | No | `Cinematic rack planning` | Title on that panel |
+| `stage-body` | No | `A premium advisor built for teams choosing among server racks, enclosures, cooling, and cable-management add-ons.` | Text on that panel |
+| `stage-tags` | No | `Server racks, Network enclosures, Power and cooling` | Tags on that panel, separated by commas, up to three |
+| `loading-text` | No | `Loading the Bodea rack finder experience...` | Shown while the questions load |
+| `compare-cta-label` | No | `Compare all server racks` | First button on the results |
+| `consult-cta-label` | No | `Talk to a Bodea specialist` | Second button on the results |
+| `related-title` | No | `Round out the solution across the Bodea catalog` | Heading above the related categories on the results |
+| `error-eyebrow` | No | `Rack finder unavailable` | Small label when the questions cannot load |
+| `error-text` | No | the reason, with the schema's address | Sentence shown when the questions cannot load |
+| `error-cta-label` | No | `Browse server racks` | Button when the questions cannot load |
+| `error-cta-href` | No | `/server-racks?sort=position_DESC` | Where that button goes |
 | `theme` | No | `emerald` | Accent palette (`emerald`, `gold`) |
+
+Write each text cell as one paragraph of plain text: a link in a cell is read as its address, and
+paragraphs are joined with a comma.
 
 ## Schema Contract
 

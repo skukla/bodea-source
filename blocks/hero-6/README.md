@@ -6,7 +6,7 @@ The `hero-6` block (Chronicle Bento Hero) renders a bento-style hero with four c
 
 ## DA.live Authoring Model
 
-Author with a one-column table named `hero-6` and 11 rows.
+Author with a one-column table named `hero-6` and up to 14 rows. Rows are read by position, so keep the rows above a row you fill in.
 
 | Row | Field | Expected Value |
 |---|---|---|
@@ -21,6 +21,9 @@ Author with a one-column table named `hero-6` and 11 rows.
 | 8 | Feature 1 | `icon \| title \| description` (emoji or symbol, pipe-delimited) |
 | 9 | Feature 2 | `icon \| title \| description` |
 | 10 | Feature 3 | `icon \| title \| description` |
+| 11 | Stats Heading | Heading of the figures tile. Empty: `Platform metrics` |
+| 12 | Stats Badge | Small label beside that heading. Empty: `Live` |
+| 13 | Features Heading | Heading of the features tile. Empty: `Why enterprise teams choose us` |
 
 ## Configuration Options
 

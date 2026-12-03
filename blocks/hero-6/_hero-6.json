@@ -7,7 +7,7 @@
       "plugins": {
         "da": {
           "type": "key-value-block",
-          "rows": 11,
+          "rows": 14,
           "columns": 1,
           "fields": [
             { "name": "eyebrow",    "selector": "div:nth-child(1)>div:nth-child(1)" },
@@ -20,7 +20,10 @@
             { "name": "stat3",      "selector": "div:nth-child(8)>div:nth-child(1)" },
             { "name": "feature1",   "selector": "div:nth-child(9)>div:nth-child(1)" },
             { "name": "feature2",   "selector": "div:nth-child(10)>div:nth-child(1)" },
-            { "name": "feature3",   "selector": "div:nth-child(11)>div:nth-child(1)" }
+            { "name": "feature3",   "selector": "div:nth-child(11)>div:nth-child(1)" },
+            { "name": "statsHeading", "selector": "div:nth-child(12)>div:nth-child(1)" },
+            { "name": "statsBadge", "selector": "div:nth-child(13)>div:nth-child(1)" },
+            { "name": "featuresHeading", "selector": "div:nth-child(14)>div:nth-child(1)" }
           ]
         }
       }
@@ -103,6 +106,27 @@
           "name": "feature3",
           "label": "Feature 3 (emoji | title | description)",
           "value": "🌐 | Global Reach | Deployed across 200+ PoPs in 90 countries"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "statsHeading",
+          "label": "Stats Heading",
+          "value": "Platform metrics"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "statsBadge",
+          "label": "Stats Badge",
+          "value": "Live"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "featuresHeading",
+          "label": "Features Heading",
+          "value": "Why enterprise teams choose us"
         }
       ]
     }

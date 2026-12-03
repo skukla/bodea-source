@@ -321,8 +321,6 @@ function createStage(context) {
 function createIntroState(runtime, schema, state) {
   const blockConfig = runtime.config;
   const { hero } = schema;
-  const rackTheatreBody = 'A premium advisor built for teams choosing among server racks, '
-    + 'enclosures, cooling, and cable-management add-ons.';
   const stagePicture = createPictureFromSchema(hero.media, hero.title);
 
   const intro = createElement('section', {
@@ -381,10 +379,10 @@ function createIntroState(runtime, schema, state) {
 
   const stage = createStage({
     picture: stagePicture,
-    eyebrow: 'Rack theatre',
-    title: 'Cinematic rack planning',
-    body: rackTheatreBody,
-    tags: ['Server racks', 'Network enclosures', 'Power and cooling'],
+    eyebrow: blockConfig.stageEyebrow,
+    title: blockConfig.stageTitle,
+    body: blockConfig.stageBody,
+    tags: blockConfig.stageTags,
   });
 
   const layout = createElement('div', {
@@ -813,8 +811,8 @@ function createResultsState(runtime, schema, state) {
       createElement('div', {
         className: 'guided-selling-luxe__button-row',
         children: [
-          createLinkButton('Compare all server racks', schema.compareHref, 'secondary'),
-          createLinkButton('Talk to a Bodea specialist', result.winner.consultationHref || schema.contactHref, 'primary'),
+          createLinkButton(runtime.config.compareCtaLabel, schema.compareHref, 'secondary'),
+          createLinkButton(runtime.config.consultCtaLabel, result.winner.consultationHref || schema.contactHref, 'primary'),
         ],
       }),
     ],
@@ -930,7 +928,7 @@ function createResultsState(runtime, schema, state) {
       className: 'guided-selling-luxe__section-head',
       children: [
         createElement('p', { className: 'guided-selling-luxe__section-kicker', text: 'Cross-category modules' }),
-        createElement('h3', { className: 'guided-selling-luxe__section-title', text: 'Round out the solution across the Bodea catalog' }),
+        createElement('h3', { className: 'guided-selling-luxe__section-title', text: runtime.config.relatedTitle }),
       ],
     }),
     categoryWrap,
@@ -979,15 +977,15 @@ function render(runtime, schema, state, animate = false) {
   runtime.block.append(shell);
 }
 
-function renderError(block, message) {
+function renderError({ block, config }, message) {
   block.innerHTML = '';
   block.append(createElement('div', {
     className: 'guided-selling-luxe__error',
     children: [
-      createElement('p', { className: 'guided-selling-luxe__eyebrow', text: 'Rack finder unavailable' }),
+      createElement('p', { className: 'guided-selling-luxe__eyebrow', text: config.errorEyebrow }),
       createElement('h2', { className: 'guided-selling-luxe__results-title', text: 'The guided selling experience could not load.' }),
-      createElement('p', { className: 'guided-selling-luxe__subtitle', text: message }),
-      createLinkButton('Browse server racks', '/server-racks?sort=position_DESC', 'secondary'),
+      createElement('p', { className: 'guided-selling-luxe__subtitle', text: config.errorText || message }),
+      createLinkButton(config.errorCtaLabel, config.errorCtaHref, 'secondary'),
     ],
   }));
 }
@@ -1010,7 +1008,7 @@ export default async function decorate(block) {
     children: [
       createElement('p', { className: 'guided-selling-luxe__eyebrow', text: config.eyebrowText }),
       createElement('h2', { className: 'guided-selling-luxe__title', text: config.title }),
-      createElement('p', { className: 'guided-selling-luxe__subtitle', text: 'Loading the Bodea rack finder experience...' }),
+      createElement('p', { className: 'guided-selling-luxe__subtitle', text: config.loadingText }),
     ],
   }));
 
@@ -1055,6 +1053,6 @@ export default async function decorate(block) {
       }
     });
   } catch (error) {
-    renderError(block, error.message || 'Please try again or browse the catalog directly.');
+    renderError(runtime, error.message || 'Please try again or browse the catalog directly.');
   }
 }

@@ -25,6 +25,9 @@ export const TRIPTYCH_DEFAULTS = {
   motion: 'on',
 };
 
+/** Typed in a caption cell: the photo shows no caption, not the default one. */
+const NO_CAPTION = 'none';
+
 const DESKTOP_BREAKPOINT = 768;
 const LEGACY_MEDIA_COUNT = 3;
 const MAX_MEDIA_COUNT = 7;
@@ -340,7 +343,7 @@ function buildMediaCard(source, mediaIndex, motionEnabled, doc) {
 
   card.append(frame);
 
-  if (captionValue) {
+  if (captionValue.toLowerCase() !== NO_CAPTION) {
     const caption = createElement('p', 'triptych-caption', {}, [], doc);
     const captionInner = createElement(
       'span',

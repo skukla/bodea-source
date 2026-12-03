@@ -138,6 +138,25 @@ export function normalizeBlockConfig(rawConfig = {}, runtimeContext = {}) {
     primaryCtaLabel: normalizeText(rawConfig['primary-cta-label'], 'Start the rack finder'),
     secondaryCtaLabel: normalizeText(rawConfig['secondary-cta-label'], 'Talk to a Bodea specialist'),
     secondaryCtaHref: normalizeUrl(rawConfig['secondary-cta-href'], '/contact'),
+    stageEyebrow: normalizeText(rawConfig['stage-eyebrow'], 'Rack theatre'),
+    stageTitle: normalizeText(rawConfig['stage-title'], 'Cinematic rack planning'),
+    stageBody: normalizeText(
+      rawConfig['stage-body'],
+      'A premium advisor built for teams choosing among server racks, '
+      + 'enclosures, cooling, and cable-management add-ons.',
+    ),
+    stageTags: normalizeText(
+      rawConfig['stage-tags'],
+      'Server racks, Network enclosures, Power and cooling',
+    ).split(',').map((tag) => tag.trim()).filter(Boolean),
+    loadingText: normalizeText(rawConfig['loading-text'], 'Loading the Bodea rack finder experience...'),
+    compareCtaLabel: normalizeText(rawConfig['compare-cta-label'], 'Compare all server racks'),
+    consultCtaLabel: normalizeText(rawConfig['consult-cta-label'], 'Talk to a Bodea specialist'),
+    relatedTitle: normalizeText(rawConfig['related-title'], 'Round out the solution across the Bodea catalog'),
+    errorEyebrow: normalizeText(rawConfig['error-eyebrow'], 'Rack finder unavailable'),
+    errorText: normalizeText(rawConfig['error-text']),
+    errorCtaLabel: normalizeText(rawConfig['error-cta-label'], 'Browse server racks'),
+    errorCtaHref: normalizeUrl(rawConfig['error-cta-href'], '/server-racks?sort=position_DESC'),
     theme: SUPPORTED_THEMES.has(theme) ? theme : DEFAULT_THEME,
   };
 }

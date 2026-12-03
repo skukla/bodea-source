@@ -849,6 +849,90 @@
         "value": "/contact"
       },
       {
+        "component": "text",
+        "valueType": "string",
+        "name": "stage-eyebrow",
+        "label": "Stage Eyebrow",
+        "value": "Rack theatre"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "stage-title",
+        "label": "Stage Title",
+        "value": "Cinematic rack planning"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "stage-body",
+        "label": "Stage Body",
+        "value": "A premium advisor built for teams choosing among server racks, enclosures, cooling, and cable-management add-ons."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "stage-tags",
+        "label": "Stage Tags (comma-separated, up to three)",
+        "value": "Server racks, Network enclosures, Power and cooling"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "loading-text",
+        "label": "Loading Text",
+        "value": "Loading the Bodea rack finder experience..."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "compare-cta-label",
+        "label": "Compare CTA Label",
+        "value": "Compare all server racks"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "consult-cta-label",
+        "label": "Consult CTA Label",
+        "value": "Talk to a Bodea specialist"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "related-title",
+        "label": "Related Title",
+        "value": "Round out the solution across the Bodea catalog"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "error-eyebrow",
+        "label": "Error Eyebrow",
+        "value": "Rack finder unavailable"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "error-text",
+        "label": "Error Text (empty: the reason)",
+        "value": ""
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "error-cta-label",
+        "label": "Error CTA Label",
+        "value": "Browse server racks"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "error-cta-href",
+        "label": "Error CTA Href",
+        "value": "/server-racks?sort=position_DESC"
+      },
+      {
         "component": "select",
         "valueType": "string",
         "name": "theme",
@@ -1062,6 +1146,27 @@
         "name": "notice",
         "label": "Floating Notice",
         "value": ""
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "cardTitle",
+        "label": "Card Title (empty: ServerSavvy Solutions · Dashboard)",
+        "value": ""
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "cardBadge",
+        "label": "Card Badge (empty: Live)",
+        "value": ""
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "scrollHint",
+        "label": "Scroll Hint (empty: Scroll)",
+        "value": ""
       }
     ]
   },
@@ -1141,6 +1246,27 @@
         "name": "feature3",
         "label": "Feature 3 (emoji | title | description)",
         "value": "🌐 | Global Reach | Deployed across 200+ PoPs in 90 countries"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "statsHeading",
+        "label": "Stats Heading",
+        "value": "Platform metrics"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "statsBadge",
+        "label": "Stats Badge",
+        "value": "Live"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "featuresHeading",
+        "label": "Features Heading",
+        "value": "Why enterprise teams choose us"
       }
     ]
   },
@@ -2184,7 +2310,7 @@
         "component": "text",
         "valueType": "string",
         "name": "caption1",
-        "label": "Caption 1",
+        "label": "Caption 1 (none: no caption)",
         "value": "Purity is not created. It's preserved."
       },
       {
@@ -2198,7 +2324,7 @@
         "component": "text",
         "valueType": "string",
         "name": "caption2",
-        "label": "Caption 2",
+        "label": "Caption 2 (none: no caption)",
         "value": "Aupale exists not to reinvent, but to respect."
       },
       {
@@ -2212,7 +2338,7 @@
         "component": "text",
         "valueType": "string",
         "name": "caption3",
-        "label": "Caption 3",
+        "label": "Caption 3 (none: no caption)",
         "value": "We let time, patience, and precision guide every step."
       },
       {
@@ -2226,7 +2352,7 @@
         "component": "text",
         "valueType": "string",
         "name": "caption4",
-        "label": "Caption 4",
+        "label": "Caption 4 (none: no caption)",
         "value": "Materials carry memory long before they carry color."
       },
       {
@@ -2240,7 +2366,7 @@
         "component": "text",
         "valueType": "string",
         "name": "caption5",
-        "label": "Caption 5",
+        "label": "Caption 5 (none: no caption)",
         "value": "Each finish is chosen to feel discovered, not manufactured."
       },
       {
@@ -2254,7 +2380,7 @@
         "component": "text",
         "valueType": "string",
         "name": "caption6",
-        "label": "Caption 6",
+        "label": "Caption 6 (none: no caption)",
         "value": "Quiet structure lets texture do the speaking."
       },
       {
@@ -2268,7 +2394,7 @@
         "component": "text",
         "valueType": "string",
         "name": "caption7",
-        "label": "Caption 7",
+        "label": "Caption 7 (none: no caption)",
         "value": "The final layer should feel gathered over time, not rushed."
       }
     ]

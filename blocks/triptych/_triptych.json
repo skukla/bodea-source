@@ -33,7 +33,7 @@
           "component": "text",
           "valueType": "string",
           "name": "caption1",
-          "label": "Caption 1",
+          "label": "Caption 1 (none: no caption)",
           "value": "Purity is not created. It's preserved."
         },
         {
@@ -47,7 +47,7 @@
           "component": "text",
           "valueType": "string",
           "name": "caption2",
-          "label": "Caption 2",
+          "label": "Caption 2 (none: no caption)",
           "value": "Aupale exists not to reinvent, but to respect."
         },
         {
@@ -61,7 +61,7 @@
           "component": "text",
           "valueType": "string",
           "name": "caption3",
-          "label": "Caption 3",
+          "label": "Caption 3 (none: no caption)",
           "value": "We let time, patience, and precision guide every step."
         },
         {
@@ -75,7 +75,7 @@
           "component": "text",
           "valueType": "string",
           "name": "caption4",
-          "label": "Caption 4",
+          "label": "Caption 4 (none: no caption)",
           "value": "Materials carry memory long before they carry color."
         },
         {
@@ -89,7 +89,7 @@
           "component": "text",
           "valueType": "string",
           "name": "caption5",
-          "label": "Caption 5",
+          "label": "Caption 5 (none: no caption)",
           "value": "Each finish is chosen to feel discovered, not manufactured."
         },
         {
@@ -103,7 +103,7 @@
           "component": "text",
           "valueType": "string",
           "name": "caption6",
-          "label": "Caption 6",
+          "label": "Caption 6 (none: no caption)",
           "value": "Quiet structure lets texture do the speaking."
         },
         {
@@ -117,7 +117,7 @@
           "component": "text",
           "valueType": "string",
           "name": "caption7",
-          "label": "Caption 7",
+          "label": "Caption 7 (none: no caption)",
           "value": "The final layer should feel gathered over time, not rushed."
         }
       ]

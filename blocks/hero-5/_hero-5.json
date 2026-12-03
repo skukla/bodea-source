@@ -6,7 +6,7 @@
       "model": "hero-5",
       "plugins": {
         "da": {
-          "rows": 15,
+          "rows": 18,
           "columns": 1,
           "fields": [
             { "name": "eyebrow", "selector": "div:nth-child(1)>div:nth-child(1)" },
@@ -23,7 +23,10 @@
             { "name": "order1", "selector": "div:nth-child(12)>div:nth-child(1)" },
             { "name": "order2", "selector": "div:nth-child(13)>div:nth-child(1)" },
             { "name": "order3", "selector": "div:nth-child(14)>div:nth-child(1)" },
-            { "name": "notice", "selector": "div:nth-child(15)>div:nth-child(1)" }
+            { "name": "notice", "selector": "div:nth-child(15)>div:nth-child(1)" },
+            { "name": "cardTitle", "selector": "div:nth-child(16)>div:nth-child(1)" },
+            { "name": "cardBadge", "selector": "div:nth-child(17)>div:nth-child(1)" },
+            { "name": "scrollHint", "selector": "div:nth-child(18)>div:nth-child(1)" }
           ]
         }
       }
@@ -47,7 +50,10 @@
         { "component": "text", "valueType": "string", "name": "order1", "label": "Order 1 (name | sub-label | amount)", "value": "" },
         { "component": "text", "valueType": "string", "name": "order2", "label": "Order 2 (name | sub-label | amount)", "value": "" },
         { "component": "text", "valueType": "string", "name": "order3", "label": "Order 3 (name | sub-label | amount)", "value": "" },
-        { "component": "text", "valueType": "string", "name": "notice", "label": "Floating Notice", "value": "" }
+        { "component": "text", "valueType": "string", "name": "notice", "label": "Floating Notice", "value": "" },
+        { "component": "text", "valueType": "string", "name": "cardTitle", "label": "Card Title (empty: ServerSavvy Solutions · Dashboard)", "value": "" },
+        { "component": "text", "valueType": "string", "name": "cardBadge", "label": "Card Badge (empty: Live)", "value": "" },
+        { "component": "text", "valueType": "string", "name": "scrollHint", "label": "Scroll Hint (empty: Scroll)", "value": "" }
       ]
     }
   ],

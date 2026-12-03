@@ -49,6 +49,8 @@ Author using a **2-column** key/value table named `triptych`.
 
 - Empty copy rows are skipped at render time.
 - If every copy row is empty, the block falls back to the default sample text.
+- An empty caption shows that photo's sample caption, such as `Purity is not created. It's preserved.` To show no caption, type `none`.
+- A media or caption row left in the table with no photo shows a placeholder. Delete both rows to remove it.
 - Missing images render a styled placeholder instead of breaking the layout.
 - The block renders as many authored media slots as are provided, up to 7.
 - The block remains backward-compatible with the earlier positional 1-column row-order format.

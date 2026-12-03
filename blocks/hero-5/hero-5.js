@@ -1,7 +1,7 @@
 /**
  * Hero-5 block for EDS document authoring.
  *
- * Table contract (1 column, 15 rows after block name):
+ * Table contract (1 column, 18 rows after block name):
  * 0 eyebrow
  * 1 title (supports strong/del markdown authored in doc)
  * 2 subtitle
@@ -17,7 +17,14 @@
  * 12 order 2: name | sub-label | amount
  * 13 order 3: name | sub-label | amount
  * 14 floating notice
+ * 15 card title (empty: DEFAULT_CARD_TITLE)
+ * 16 card badge (empty: DEFAULT_CARD_BADGE)
+ * 17 scroll hint (empty: DEFAULT_SCROLL_HINT)
  */
+
+const DEFAULT_CARD_TITLE = 'ServerSavvy Solutions · Dashboard';
+const DEFAULT_CARD_BADGE = 'Live';
+const DEFAULT_SCROLL_HINT = 'Scroll';
 
 /**
  * Read authored row text.
@@ -142,6 +149,9 @@ export default function decorate(block) {
   const [o2name, o2sub, o2amt] = rowParts(block, 12);
   const [o3name, o3sub, o3amt] = rowParts(block, 13);
   const noticeText = rowText(block, 14);
+  const cardTitle = rowText(block, 15) || DEFAULT_CARD_TITLE;
+  const cardBadge = rowText(block, 16) || DEFAULT_CARD_BADGE;
+  const scrollHint = rowText(block, 17) || DEFAULT_SCROLL_HINT;
 
   const mesh = el('div', 'hero-mesh', { 'aria-hidden': 'true' });
   const grid = el('div', 'hero-grid', { 'aria-hidden': 'true' });
@@ -194,8 +204,8 @@ export default function decorate(block) {
   ]);
 
   const cardHeader = el('div', 'hero-card-header', {}, [
-    el('span', 'hero-card-title', {}, [document.createTextNode('ServerSavvy Solutions · Dashboard')]),
-    el('span', 'hc-badge', {}, [document.createTextNode('Live')]),
+    el('span', 'hero-card-title', {}, [document.createTextNode(cardTitle)]),
+    el('span', 'hc-badge', {}, [document.createTextNode(cardBadge)]),
   ]);
 
   const metricRow = el('div', 'hero-metric-row', {}, [
@@ -236,7 +246,7 @@ export default function decorate(block) {
   const scrollWheel = el('div', 'scroll-wheel', { 'aria-hidden': 'true' }, [scrollDot]);
   const scrollEl = el('div', 'hero-scroll', { 'aria-hidden': 'true' }, [
     scrollWheel,
-    document.createTextNode('Scroll'),
+    document.createTextNode(scrollHint),
   ]);
 
   block.textContent = '';

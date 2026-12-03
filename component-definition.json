@@ -488,7 +488,7 @@
           "model": "hero-5",
           "plugins": {
             "da": {
-              "rows": 15,
+              "rows": 18,
               "columns": 1,
               "fields": [
                 {
@@ -550,6 +550,18 @@
                 {
                   "name": "notice",
                   "selector": "div:nth-child(15)>div:nth-child(1)"
+                },
+                {
+                  "name": "cardTitle",
+                  "selector": "div:nth-child(16)>div:nth-child(1)"
+                },
+                {
+                  "name": "cardBadge",
+                  "selector": "div:nth-child(17)>div:nth-child(1)"
+                },
+                {
+                  "name": "scrollHint",
+                  "selector": "div:nth-child(18)>div:nth-child(1)"
                 }
               ]
             }
@@ -562,7 +574,7 @@
           "plugins": {
             "da": {
               "type": "key-value-block",
-              "rows": 11,
+              "rows": 14,
               "columns": 1,
               "fields": [
                 {
@@ -608,6 +620,18 @@
                 {
                   "name": "feature3",
                   "selector": "div:nth-child(11)>div:nth-child(1)"
+                },
+                {
+                  "name": "statsHeading",
+                  "selector": "div:nth-child(12)>div:nth-child(1)"
+                },
+                {
+                  "name": "statsBadge",
+                  "selector": "div:nth-child(13)>div:nth-child(1)"
+                },
+                {
+                  "name": "featuresHeading",
+                  "selector": "div:nth-child(14)>div:nth-child(1)"
                 }
               ]
             }

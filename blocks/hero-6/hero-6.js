@@ -14,7 +14,14 @@
  *  Row  8  feature-1  icon | title | description
  *  Row  9  feature-2  icon | title | description
  *  Row 10  feature-3  icon | title | description
+ *  Row 11  stats heading (empty: DEFAULT_STATS_HEADING)
+ *  Row 12  stats badge (empty: DEFAULT_STATS_BADGE)
+ *  Row 13  features heading (empty: DEFAULT_FEATURES_HEADING)
  */
+
+const DEFAULT_STATS_HEADING = 'Platform metrics';
+const DEFAULT_STATS_BADGE = 'Live';
+const DEFAULT_FEATURES_HEADING = 'Why enterprise teams choose us';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const XLINK_NS = 'http://www.w3.org/1999/xlink';
@@ -358,6 +365,9 @@ export default function decorate(block) {
   const ctaSecondary = rowAnchor(block, 4);
   const stats = [5, 6, 7].map((i) => rowParts(block, i));
   const features = [8, 9, 10].map((i) => rowParts(block, i));
+  const statsHeading = rowText(block, 11) || DEFAULT_STATS_HEADING;
+  const statsBadge = rowText(block, 12) || DEFAULT_STATS_BADGE;
+  const featuresHeading = rowText(block, 13) || DEFAULT_FEATURES_HEADING;
 
   // ── Copy cell ────────────────────────────────────────────────
   const headline = transformHeadlineNode(titleSource);
@@ -385,8 +395,8 @@ export default function decorate(block) {
   // ── Stats cell ───────────────────────────────────────────────
   const statsCell = el('div', 'h6-cell h6-cell-stats');
   const statsHeader = el('div', 'h6-stats-header', {}, [
-    el('span', 'h6-stats-title', {}, [document.createTextNode('Platform metrics')]),
-    el('span', 'h6-stats-live', {}, [document.createTextNode('Live')]),
+    el('span', 'h6-stats-title', {}, [document.createTextNode(statsHeading)]),
+    el('span', 'h6-stats-live', {}, [document.createTextNode(statsBadge)]),
   ]);
   statsCell.append(statsHeader);
 
@@ -398,7 +408,7 @@ export default function decorate(block) {
   // ── Features cell ────────────────────────────────────────────
   const featuresCell = el('div', 'h6-cell h6-cell-features');
   const featsHeader = el('h3', 'h6-feats-heading', {}, [
-    document.createTextNode('Why enterprise teams choose us'),
+    document.createTextNode(featuresHeading),
   ]);
   featuresCell.append(featsHeader);
 

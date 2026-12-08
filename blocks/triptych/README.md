@@ -6,17 +6,6 @@
 
 The desktop layout stays close to the inspiration, while mobile simplifies the floating cards into a stacked sequence below the oval.
 
-## DA.live Block Table
-
-### Copy-paste
-
-1. Open [`triptych-table.txt`](triptych-table.txt)
-2. Select all and copy it
-3. In DA.live or Google Docs, create a new table with 2 columns, or paste into the first cell so tabs become columns and newlines become rows
-4. Make sure the first row contains only `triptych`
-
-The file uses tabs between columns and newlines between rows. The starter table intentionally uses text placeholders for the media rows. Replace those rows with real images in DA.live.
-
 ## Authoring Model
 
 Author using a **2-column** key/value table named `triptych`.
@@ -92,6 +81,5 @@ blocks/triptych/
 ├── triptych.js
 ├── triptych.css
 ├── _triptych.json
-├── triptych-table.txt
 └── README.md
 ```

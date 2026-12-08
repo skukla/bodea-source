@@ -48,12 +48,9 @@ paragraphs are joined with a comma.
 **Required.** `rankPersonas` dereferences these directly, so the block throws at the
 results step without them:
 
-- `personaOrder[]` — persona ids, in scoring order; `answers[].weights` keys are looked
-  up against this list. **Every persona in `personas[]` must appear here**, or scoring
-  throws on the one that is missing (measured: dropping an id gives
-  `TypeError: Cannot read properties of undefined (reading 'total')`). A surplus id that
-  has no matching persona is harmless.
-- `personas[]` and `personas[].collection`
+- `personas[]` and `personas[].collection` — the order of `personas[]` is the scoring
+  order, and `answers[].weights` keys are matched against its ids. A `personaOrder[]` key
+  in the file is not read.
 - `questions[]`, `questions[].answers[]`, `questions[].answers[].weights`
 - `tieBreakerOrder[]` — question ids, consulted in order when totals tie
 

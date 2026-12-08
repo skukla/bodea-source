@@ -19,12 +19,12 @@ Author with a one-column table named `hero-5` and up to 18 rows. Rows are read b
 | 5 | Trust Text | Rich text. Empty shows no line; with no row at all: `Trusted by enterprise teams globally` |
 | 6 | Badge Value | Example: `+18%` |
 | 7 | Badge Label | Example: `Q1 Cost Savings` |
-| 8 | Metric 1 | `value | label | delta` |
-| 9 | Metric 2 | `value | label | delta` |
-| 10 | Metric 3 | `value | label | delta` |
-| 11 | Order 1 | `name | sub-label | amount` |
-| 12 | Order 2 | `name | sub-label | amount` |
-| 13 | Order 3 | `name | sub-label | amount` |
+| 8 | Metric 1 | `value \| label \| delta` |
+| 9 | Metric 2 | `value \| label \| delta` |
+| 10 | Metric 3 | `value \| label \| delta` |
+| 11 | Order 1 | `name \| sub-label \| amount` |
+| 12 | Order 2 | `name \| sub-label \| amount` |
+| 13 | Order 3 | `name \| sub-label \| amount` |
 | 14 | Floating Notice | Status copy |
 | 15 | Card Title | Title of the card on the right. Empty: `ServerSavvy Solutions · Dashboard` |
 | 16 | Card Badge | Small label beside the card title. Empty: `Live` |

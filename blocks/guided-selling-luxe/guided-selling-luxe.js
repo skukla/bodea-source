@@ -25,7 +25,6 @@ const SEARCH_SCOPE = 'popover';
  * event simply never arrives.
  */
 const CUSTOMER_GROUP_CHANGED_EVENT = 'bodea/customer-group-changed';
-const STAGE_SHELF_COUNT = 8;
 const DEFAULT_PRODUCT_COUNT = 3;
 const ARROW_KEYS = new Set([
   'ArrowLeft',
@@ -151,30 +150,12 @@ function createPictureFromSchema(media, title) {
 }
 
 function createStageShell() {
-  const cabinet = createElement('div', {
-    className: 'guided-selling-luxe__cabinet',
-    children: [
-      createElement('div', { className: 'guided-selling-luxe__cabinet-top' }),
-      createElement('div', { className: 'guided-selling-luxe__cabinet-side' }),
-      createElement('div', { className: 'guided-selling-luxe__cabinet-door' }),
-      createElement('div', { className: 'guided-selling-luxe__cabinet-screen' }),
-      createElement('div', { className: 'guided-selling-luxe__cabinet-handle' }),
-    ],
-  });
-
-  const shelves = createElement('div', { className: 'guided-selling-luxe__cabinet-shelves' });
-  for (let i = 0; i < STAGE_SHELF_COUNT; i += 1) {
-    shelves.append(createElement('span', { className: 'guided-selling-luxe__cabinet-shelf' }));
-  }
-  cabinet.append(shelves);
-
   return createElement('div', {
     className: 'guided-selling-luxe__stage-shell',
     children: [
       createElement('div', { className: 'guided-selling-luxe__stage-grid' }),
       createElement('div', { className: 'guided-selling-luxe__stage-halo' }),
       createElement('div', { className: 'guided-selling-luxe__stage-floor' }),
-      cabinet,
     ],
   });
 }

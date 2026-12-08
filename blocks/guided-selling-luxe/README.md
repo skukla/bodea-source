@@ -26,7 +26,7 @@ The block uses a DA key-value model.
 | `primary-cta-label` | No | `Start the rack finder` | Loading/fallback primary CTA label |
 | `secondary-cta-label` | No | `Talk to a Bodea specialist` | Loading/fallback secondary CTA label |
 | `secondary-cta-href` | No | `/contact` | Loading/fallback consult destination |
-| `stage-eyebrow` | No | `Rack theatre` | Small label on the panel with the cabinet drawing, beside the intro |
+| `stage-eyebrow` | No | `Rack theatre` | Small label on the panel beside the intro |
 | `stage-title` | No | `Cinematic rack planning` | Title on that panel |
 | `stage-body` | No | `A premium advisor built for teams choosing among server racks, enclosures, cooling, and cable-management add-ons.` | Text on that panel |
 | `stage-tags` | No | `Server racks, Network enclosures, Power and cooling` | Tags on that panel, separated by commas, up to three |

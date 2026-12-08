@@ -24,6 +24,52 @@ function parseBlockConfig(block) {
 }
 
 /**
+ * How many circles fit on a screen of this width
+ * @param {Object} itemsPerView - Items per view for mobile, tablet and desktop
+ * @param {number} viewportWidth - Window width in pixels
+ * @returns {number} Items visible at once
+ */
+export function itemsForWidth(itemsPerView, viewportWidth) {
+  if (viewportWidth < 768) return itemsPerView.mobile;
+  if (viewportWidth < 1024) return itemsPerView.tablet;
+  return itemsPerView.desktop;
+}
+
+/**
+ * The last slide index, so the final item can be brought into view
+ * @param {number} totalItems - Total number of carousel items
+ * @param {number} visible - Items visible at once
+ * @returns {number} Highest slide index (0 when everything fits)
+ */
+export function lastSlide(totalItems, visible) {
+  return Math.max(0, totalItems - visible);
+}
+
+/**
+ * Items visible at once on the current screen
+ * @param {Element} block - The carousel block element
+ * @returns {number} Items visible at once
+ */
+function currentItemsPerView(block) {
+  return itemsForWidth(parseBlockConfig(block).itemsPerView, window.innerWidth);
+}
+
+/**
+ * Shows the arrows and dots only when some items are out of view on this screen,
+ * and only as many dots as there are positions
+ * @param {Element} block - The carousel block element
+ * @param {number} maxSlides - Highest slide index on this screen
+ */
+function updateNavigation(block, maxSlides) {
+  const nav = block.querySelector('.circle-carousel-navigation');
+  if (!nav) return;
+  nav.hidden = maxSlides === 0;
+  block.querySelectorAll('.circle-carousel-indicator').forEach((indicator, idx) => {
+    indicator.hidden = idx > maxSlides;
+  });
+}
+
+/**
  * Updates the carousel position and indicators
  * @param {Element} block - The carousel block element
  * @param {number} slideIndex - Index of the slide group to show
@@ -61,22 +107,11 @@ function updateCarousel(block, slideIndex) {
  */
 function showSlide(block, slideIndex) {
   const items = block.querySelectorAll('.circle-carousel-item');
-  const config = parseBlockConfig(block);
-
-  // Calculate max slides based on current viewport
-  const viewportWidth = window.innerWidth;
-  let itemsPerView = config.itemsPerView.desktop;
-
-  if (viewportWidth < 768) {
-    itemsPerView = config.itemsPerView.mobile;
-  } else if (viewportWidth < 1024) {
-    itemsPerView = config.itemsPerView.tablet;
-  }
-
-  const maxSlides = Math.max(0, items.length - itemsPerView);
+  const maxSlides = lastSlide(items.length, currentItemsPerView(block));
 
   const realIndex = Math.min(Math.max(slideIndex, 0), maxSlides);
 
+  updateNavigation(block, maxSlides);
   updateCarousel(block, realIndex);
 }
 
@@ -108,9 +143,11 @@ function createNavigation(block, totalItems) {
   const indicatorsContainer = document.createElement('div');
   indicatorsContainer.classList.add('circle-carousel-indicators');
 
-  const config = parseBlockConfig(block);
-  const itemsPerView = config.itemsPerView.desktop;
-  const totalSlides = Math.max(1, totalItems - itemsPerView + 1);
+  // One dot per position on the narrowest screen; showSlide hides the ones a wider screen
+  // does not need.
+  const { itemsPerView } = parseBlockConfig(block);
+  const fewestVisible = Math.min(itemsPerView.mobile, itemsPerView.tablet, itemsPerView.desktop);
+  const totalSlides = lastSlide(totalItems, fewestVisible) + 1;
 
   for (let i = 0; i < totalSlides; i += 1) {
     const indicator = document.createElement('div');
@@ -151,18 +188,16 @@ function createNavigation(block, totalItems) {
  * @param {number} interval - Time between slides in milliseconds
  */
 function startAutoplay(block, interval = 4000) {
-  let autoplayInterval = setInterval(() => {
+  const advance = () => {
     const currentSlide = parseInt(block.dataset.currentSlide || '0', 10);
     const items = block.querySelectorAll('.circle-carousel-item');
-    const config = parseBlockConfig(block);
-
-    const itemsPerView = config.itemsPerView.desktop;
-    const maxSlides = Math.max(0, items.length - itemsPerView);
+    const maxSlides = lastSlide(items.length, currentItemsPerView(block));
 
     // Loop back to start
     const nextSlide = currentSlide >= maxSlides ? 0 : currentSlide + 1;
     showSlide(block, nextSlide);
-  }, interval);
+  };
+  let autoplayInterval = setInterval(advance, interval);
 
   // Pause on hover
   block.addEventListener('mouseenter', () => {
@@ -175,19 +210,30 @@ function startAutoplay(block, interval = 4000) {
   // Resume on mouse leave
   block.addEventListener('mouseleave', () => {
     if (!autoplayInterval) {
-      autoplayInterval = setInterval(() => {
-        const currentSlide = parseInt(block.dataset.currentSlide || '0', 10);
-        const items = block.querySelectorAll('.circle-carousel-item');
-        const config = parseBlockConfig(block);
-
-        const itemsPerView = config.itemsPerView.desktop;
-        const maxSlides = Math.max(0, items.length - itemsPerView);
-
-        const nextSlide = currentSlide >= maxSlides ? 0 : currentSlide + 1;
-        showSlide(block, nextSlide);
-      }, interval);
+      autoplayInterval = setInterval(advance, interval);
     }
   });
+}
+
+/**
+ * Moves one item along when the shopper swipes sideways across the circles
+ * @param {Element} block - The carousel block element
+ * @param {Element} viewport - The element the shopper swipes on
+ */
+function addSwipe(block, viewport) {
+  const minSwipe = 40;
+  let startX = null;
+  viewport.addEventListener('touchstart', (e) => {
+    startX = e.touches[0].clientX;
+  }, { passive: true });
+  viewport.addEventListener('touchend', (e) => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    startX = null;
+    if (Math.abs(dx) < minSwipe) return;
+    const currentSlide = parseInt(block.dataset.currentSlide || '0', 10);
+    showSlide(block, currentSlide + (dx < 0 ? 1 : -1));
+  }, { passive: true });
 }
 
 /**
@@ -259,22 +305,20 @@ export default function decorate(block) {
   block.innerHTML = '';
   block.appendChild(container);
 
-  // Add navigation if more items than can be displayed
-  if (rows.length > config.itemsPerView.desktop) {
+  // Add navigation if some screen shows fewer items than there are; showSlide hides it on
+  // screens where everything fits.
+  const { mobile, tablet, desktop } = config.itemsPerView;
+  if (rows.length > Math.min(mobile, tablet, desktop)) {
     const { nav } = createNavigation(block, rows.length);
     block.appendChild(nav);
-
-    // Initialize
-    showSlide(block, 0);
+    addSwipe(block, viewport);
 
     // Start autoplay if enabled
     if (config.autoplay) {
       startAutoplay(block);
     }
-  } else {
-    // Still initialize for proper display
-    showSlide(block, 0);
   }
+  showSlide(block, 0);
 
   // Handle window resize
   let resizeTimeout;

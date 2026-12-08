@@ -314,7 +314,8 @@ export function normalizeSchema(rawSchema = {}) {
         body: normalizeText(rawSchema.hero?.body),
         primaryCtaLabel: normalizeText(rawSchema.hero?.primaryCtaLabel),
         secondaryCtaLabel: normalizeText(rawSchema.hero?.secondaryCtaLabel),
-        secondaryCtaHref: normalizeUrl(rawSchema.hero?.secondaryCtaHref, '/server-racks'),
+        // Empty when the questions file has none, so the block's secondary-cta-href row applies.
+        secondaryCtaHref: normalizeUrl(rawSchema.hero?.secondaryCtaHref),
         stats: normalizeList(rawSchema.hero?.stats).map((stat) => ({
           value: normalizeText(stat?.value),
           label: normalizeText(stat?.label),

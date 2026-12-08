@@ -309,6 +309,35 @@ function buildOrbital() {
 }
 
 /**
+ * Split a stat value into the text before the number, the number and the text after it,
+ * so "$4.2B" counts to 4.2 between "$" and "B". Returns null when there is no number.
+ */
+export function parseCountUp(raw) {
+  const match = /^(\D*?)(\d[\d,]*(?:\.\d+)?)(.*)$/s.exec(String(raw || ''));
+  if (!match) return null;
+  const [, prefix, numberText, suffix] = match;
+  const plain = numberText.replace(/,/g, '');
+  return {
+    prefix,
+    suffix,
+    end: parseFloat(plain),
+    decimals: plain.includes('.') ? plain.split('.')[1].length : 0,
+    grouped: numberText.includes(','),
+  };
+}
+
+/** The text shown for one frame of the count-up, in the same form as the authored value. */
+export function formatCountUp(value, parts) {
+  const number = parts.grouped
+    ? value.toLocaleString('en-US', {
+      minimumFractionDigits: parts.decimals,
+      maximumFractionDigits: parts.decimals,
+    })
+    : value.toFixed(parts.decimals);
+  return `${parts.prefix}${number}${parts.suffix}`;
+}
+
+/**
  * Animate stat numbers from zero to their target value using
  * IntersectionObserver so the count-up fires when the cell enters
  * the viewport.
@@ -324,22 +353,17 @@ function initCountUp(container) {
         observer.unobserve(entry.target);
 
         const { target } = entry;
-        const raw = target.dataset.target || '';
-        const numericStr = raw.replace(/[^0-9.]/g, '');
-        const suffix = raw.slice(numericStr.length);
-        const end = parseFloat(numericStr);
-
-        if (Number.isNaN(end)) return;
+        const parts = parseCountUp(target.dataset.target);
+        if (!parts) return;
 
         const duration = 1800;
-        const decimals = numericStr.includes('.') ? (numericStr.split('.')[1]?.length ?? 1) : 0;
         const startTime = performance.now();
 
         function tick(now) {
           const elapsed = now - startTime;
           const progress = Math.min(elapsed / duration, 1);
           const eased = 1 - (1 - progress) ** 3;
-          target.textContent = `${(eased * end).toFixed(decimals)}${suffix}`;
+          target.textContent = formatCountUp(eased * parts.end, parts);
           if (progress < 1) requestAnimationFrame(tick);
         }
 

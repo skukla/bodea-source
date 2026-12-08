@@ -182,6 +182,12 @@
   display: flex;
 }
 
+/* Hidden on screens where every item already fits */
+.circle-carousel-navigation[hidden],
+.circle-carousel-indicator[hidden] {
+  display: none;
+}
+
 .circle-carousel-indicator button {
   width: 12px;
   height: 12px;

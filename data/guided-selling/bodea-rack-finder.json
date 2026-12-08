@@ -364,12 +364,6 @@
       ]
     }
   ],
-  "personaOrder": [
-    "edge-site",
-    "growth-network",
-    "core-datacenter",
-    "high-density"
-  ],
   "personas": [
     {
       "id": "edge-site",

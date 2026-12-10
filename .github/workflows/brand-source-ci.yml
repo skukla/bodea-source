@@ -19,13 +19,16 @@ jobs:
         run: node scripts/check-dropin-imports.mjs
 
       - name: Tenant-leak grep
-        # Fails if any tracked file carries a demo-tenant identifier. Excludes:
+        # Fails if any tracked file carries a tenant endpoint or an API key.
+        # People's names are not listed here: a public file that lists them
+        # publishes them. The dev-pipeline's private-name check stops a name
+        # before it reaches GitHub. Excludes:
         # - this workflow file (it contains the patterns themselves)
         # - cypress/ and demo-config-aco.json: upstream boilerplate sample
         #   endpoints, inherited from adobe-commerce/boilerplate-b2b-template
         #   where they are already public. Nothing Bodea-specific lives there.
         run: |
-          if git grep -I -n -E 'sayurihanki|jenhankib2b|api\.commerce\.adobe\.com/[A-Za-z0-9]{20,}|AIza' -- \
+          if git grep -I -n -E 'api\.commerce\.adobe\.com/[A-Za-z0-9]{20,}|AIza' -- \
             ':!.github/workflows/brand-source-ci.yml' \
             ':!cypress/' \
             ':!demo-config-aco.json'; then

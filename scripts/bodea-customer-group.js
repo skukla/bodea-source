@@ -17,10 +17,19 @@
  *
  * No hardcoded endpoints or tenant ids — the endpoint comes from the
  * storefront's own config via commerce.js.
+ *
+ * It also tells the personalization dropin a guest's group, so a guest sees
+ * the blocks targeted at guests on a first visit (see
+ * seedGuestPersonalizationGroup).
  */
 import { events } from '@dropins/tools/event-bus.js';
 import {
+  getPersonalizationData,
+  savePersonalizationData,
+} from '@dropins/storefront-personalization/api.js';
+import {
   CS_FETCH_GRAPHQL,
+  checkIsAuthenticated,
   commerceEndpointWithQueryParams,
   // Root-absolute so this module resolves the SAME commerce.js instance the
   // storefront loads from head.html, wherever this file is vendored from.
@@ -181,6 +190,36 @@ async function onAuthChange() {
     // Never let customer-group context break the storefront.
   }
 }
+
+/**
+ * Records the guest group for the personalization dropin when the visitor is
+ * a guest and the dropin knows no group yet.
+ *
+ * The dropin learns the shopper's group only from a cart event (it asks
+ * Commerce for `customerGroup` with a cart id), so on a first visit, before any
+ * cart exists, its data names no group and every block targeted at a group
+ * renders nothing — the home page's guest banner included. A guest's group is
+ * known without asking: the Commerce guest group, `MA==`, the same value the
+ * catalog header above uses. A later cart event replaces it with whatever
+ * Commerce returns, and a signed-in visitor is left alone, so their own group
+ * still decides. Never throws.
+ */
+async function seedGuestPersonalizationGroup() {
+  try {
+    if (checkIsAuthenticated()) return;
+    const data = getPersonalizationData();
+    if (data.groups?.length) return;
+    await savePersonalizationData({ ...data, groups: [DEFAULT_GUEST_CUSTOMER_GROUP_UID] });
+  } catch {
+    // Never let personalization context break the storefront.
+  }
+}
+
+// The dropin clears the data when a visitor signs out or loads as a guest;
+// put the guest group back each time. Saving the same data emits nothing, so
+// this settles after one round.
+events.on('personalization/updated', seedGuestPersonalizationGroup);
+seedGuestPersonalizationGroup();
 
 // Every load applies a group header (guest or real) so group pricing is
 // always active; auth events re-resolve. `eager` replays a pre-registration

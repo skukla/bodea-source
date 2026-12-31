@@ -1,0 +1,173 @@
+{
+  "definitions": [
+    {
+      "title": "Guided Selling Luxe",
+      "id": "guided-selling-luxe",
+      "model": "guided-selling-luxe",
+      "plugins": {
+        "da": {
+          "type": "key-value-block"
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "guided-selling-luxe",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "schema-url",
+          "label": "Schema URL",
+          "required": true,
+          "value": "/data/guided-selling/bodea-rack-finder.json"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "eyebrow-text",
+          "label": "Eyebrow Text",
+          "value": "Bodea Rack Finder"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "title",
+          "label": "Title",
+          "value": "Find the right rack architecture in guided steps."
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "subtitle",
+          "label": "Subtitle",
+          "value": "Move from deployment context to a curated Bodea recommendation set without losing the premium catalog feel."
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "primary-cta-label",
+          "label": "Primary CTA Label",
+          "value": "Start the rack finder"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "secondary-cta-label",
+          "label": "Secondary CTA Label",
+          "value": "Talk to a Bodea specialist"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "secondary-cta-href",
+          "label": "Secondary CTA Href",
+          "value": "/contact"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "stage-eyebrow",
+          "label": "Stage Eyebrow",
+          "value": "Rack theatre"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "stage-title",
+          "label": "Stage Title",
+          "value": "Cinematic rack planning"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "stage-body",
+          "label": "Stage Body",
+          "value": "A premium advisor built for teams choosing among server racks, enclosures, cooling, and cable-management add-ons."
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "stage-tags",
+          "label": "Stage Tags (comma-separated, up to three)",
+          "value": "Server racks, Network enclosures, Power and cooling"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "loading-text",
+          "label": "Loading Text",
+          "value": "Loading the Bodea rack finder experience..."
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "compare-cta-label",
+          "label": "Compare CTA Label",
+          "value": "Compare all server racks"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "consult-cta-label",
+          "label": "Consult CTA Label",
+          "value": "Talk to a Bodea specialist"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "related-title",
+          "label": "Related Title",
+          "value": "Round out the solution across the Bodea catalog"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "error-eyebrow",
+          "label": "Error Eyebrow",
+          "value": "Rack finder unavailable"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "error-text",
+          "label": "Error Text (empty: the reason)",
+          "value": ""
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "error-cta-label",
+          "label": "Error CTA Label",
+          "value": "Browse server racks"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "error-cta-href",
+          "label": "Error CTA Href",
+          "value": "/server-racks?sort=position_DESC"
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "theme",
+          "label": "Theme",
+          "value": "emerald",
+          "options": [
+            {
+              "name": "Emerald",
+              "value": "emerald"
+            },
+            {
+              "name": "Gold",
+              "value": "gold"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "filters": []
+}
